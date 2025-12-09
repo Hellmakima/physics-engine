@@ -9,4 +9,8 @@ class Circle:
     mass: float
 
     def simulate(self):
+        if self.pos.y + self.radius > 600 or self.pos.y - self.radius < 0:
+            self.velocity.y *= -1
+        if self.pos.x + self.radius > 800 or self.pos.x - self.radius < 0:
+            self.velocity.x *= -1
         self.pos += self.velocity

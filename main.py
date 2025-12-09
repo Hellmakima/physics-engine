@@ -8,12 +8,12 @@ def main():
     screen = p.display.set_mode((800, 600))
     p.display.set_caption("Physics Engine")
     clock = p.time.Clock()
-    circle = Circle(p.Vector2(400, 300), 100, p.Vector2(-1, 1), 1)
+    circle = Circle(p.Vector2(400, 300), 100, p.Vector2(2, -2), 1)
 
     while True:
         clock.tick(FPS)
         for event in p.event.get():
-            if event.type == p.QUIT:
+            if event.type == p.QUIT or event.type == p.KEYDOWN:
                 p.quit()
                 quit()
 
