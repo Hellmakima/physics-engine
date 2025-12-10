@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 import pygame as p
 from item import Item
-from line import Line
+
 @dataclass
 class Circle(Item):
     pos: p.Vector2
@@ -26,7 +26,7 @@ class Circle(Item):
     def get_hit_box(self):
         return p.Rect(self.pos.x - self.radius, self.pos.y - self.radius, self.radius*2, self.radius*2)
 
-    def collide(self, other):
+    def collide(self, other: Item):
         if isinstance(other, Circle):
             if self.pos.distance_to(other.pos) < self.radius + other.radius:
                 """
@@ -42,5 +42,5 @@ class Circle(Item):
                 other.velocity = other.velocity + p * self.mass * n
             return
 
-        if isinstance(other, Line):
-            pass
+        # if isinstance(other, L):
+        #     pass

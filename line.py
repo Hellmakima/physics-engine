@@ -18,10 +18,15 @@ class Line(Item):
         p.draw.line(screen, (255, 255, 255), self.start, self.end)
 
     def get_hit_box(self):
-        return p.Rect(self.start.x, self.start.y, self.end.x - self.start.x, self.end.y - self.start.y)
+        return p.Rect(self.start.x, self.start.y, self.end.x - self.start.x + 1, self.end.y - self.start.y + 1)
 
-    def collide(self, other):
+    def collide(self, other: Item):
+        from circle import Circle
         if self.parent_item is not None:
             self.parent_item.collide(other)
             return
-        return True
+        elif isinstance(other, Line):
+            pass
+        elif isinstance(other, Circle):
+            print("collide with circle")
+            pass
