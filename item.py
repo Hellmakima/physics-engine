@@ -1,14 +1,9 @@
 from abc import ABC, abstractmethod
 import pygame as p
-from dataclasses import dataclass
 
-
-@dataclass
 class Item(ABC):
-    pos: p.Vector2
-    rigid: bool # if true, collision will not affect velocity
+    rigid:bool = True
 
-    @abstractmethod
     def simulate(self):
         pass
 

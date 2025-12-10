@@ -40,7 +40,7 @@ class Circle(Item):
                 p = 2 * (self.velocity - other.velocity).dot(n) / (self.mass + other.mass) # how much each velocity points along the normal vector
                 self.velocity = self.velocity - p * other.mass * n
                 other.velocity = other.velocity + p * self.mass * n
+            return
 
         if isinstance(other, Line):
             pass
-
