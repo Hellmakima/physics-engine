@@ -10,11 +10,14 @@ def main():
     screen = p.display.set_mode((800, 600))
     p.display.set_caption("Physics Engine")
     clock = p.time.Clock()
-    circle = Circle(p.Vector2(400, 300), False, 100, p.Vector2(2, -2), 1)
+    circle = Circle(p.Vector2(400, 300), False, 40, p.Vector2(2, -2), 1)
     line = Line(
         p.Vector2(400, 300),True,0, p.Vector2(0, 0), 0, 800
     )
-    items:List[Item] = [circle, line]
+    items:List[Item] = [
+        circle, line,
+        Circle(p.Vector2(300, 300), False, 40, p.Vector2(2, -2), 1)
+    ]
 
     while True:
         clock.tick(FPS)
