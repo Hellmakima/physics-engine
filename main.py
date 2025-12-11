@@ -11,7 +11,7 @@ def main():
     p.display.set_caption("Physics Engine")
     clock = p.time.Clock()
     items:List[Item] = [
-        Line(p.Vector2(400, 300), p.Vector2(600, 300)),
+        Line(p.Vector2(500, 300), p.Vector2(600, 300)),
         Circle(p.Vector2(400, 300), 40, p.Vector2(2, -2), 1),
         Circle(p.Vector2(300, 300), 40, p.Vector2(2, -2), 1)
     ]
